@@ -14,3 +14,7 @@ ignorePatterns = ["dist/**"]
 
 [lint.rules]
 "nojaf/annotate-non-primitives" = "error"
+"typescript/no-restricted-types" = [
+  "error",
+  { types = { Omit = { message = "Omit is banned. Define a new type explicitly." }, Pick = { message = "Pick is banned. Define a new type explicitly." }, ReturnType = { message = "ReturnType is banned. Use the concrete type directly." } } },
+]
