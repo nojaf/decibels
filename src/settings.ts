@@ -35,7 +35,7 @@ export function loadSettings(): Settings {
   try {
     const raw: string | null = localStorage.getItem(KEY);
     if (raw === null) return { ...DEFAULTS };
-    const parsed: Partial<Settings> = JSON.parse(raw);
+    const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
       weighting: parsed.weighting === "Z" ? "Z" : "A",
       response: parsed.response === "slow" ? "slow" : "fast",

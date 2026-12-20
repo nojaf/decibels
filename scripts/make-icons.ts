@@ -49,7 +49,6 @@ for (const icon of ICONS) {
     Math.floor((icon.size * icon.fill) / Math.max(spriteW, spriteH)),
   );
   // Sequential on purpose: the log is only readable in the order listed.
-  // oxlint-disable-next-line no-await-in-loop
   const sprite: Buffer = await sharp(SPRITE)
     .resize(spriteW * scale, spriteH * scale, { kernel: "nearest" })
     .png()
@@ -60,7 +59,6 @@ for (const icon of ICONS) {
       <rect width="${icon.size}" height="${icon.size}" rx="${radius}" fill="${BG}"/>
     </svg>`,
   );
-  // oxlint-disable-next-line no-await-in-loop
   await sharp(background)
     .composite([
       {

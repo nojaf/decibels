@@ -32,7 +32,6 @@ await Bun.write(join(dist, "worklet.js"), await bundle({ entry: WORKLET, minify:
 // rewrite, so they are copied as they are. Only those: the page's own icons
 // are bundled (and hashed) from index.html, and the sprite is a build input.
 for (const name of ["pwa-192.png", "pwa-512.png", "maskable-512.png"]) {
-  // oxlint-disable-next-line no-await-in-loop
   await cp(join(root, "src/icons", name), join(dist, "icons", name));
 }
 

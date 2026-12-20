@@ -69,9 +69,7 @@ const errors: Array<string> = [];
 
 async function until(expression: string): Promise<void> {
   for (let i = 0; i < 100; i++) {
-    // oxlint-disable-next-line no-await-in-loop
     if (await view!.evaluate<boolean>(expression)) return;
-    // oxlint-disable-next-line no-await-in-loop
     await Bun.sleep(100);
   }
   throw new Error(`Timed out waiting for: ${expression}`);
@@ -107,13 +105,11 @@ beforeAll(async (): Promise<void> => {
   });
   base = `http://127.0.0.1:${port}/decibels/`;
   for (let i = 0; i < 100; i++) {
-    // oxlint-disable-next-line no-await-in-loop
     const up: boolean = await fetch(base).then(
       (r: Response): boolean => r.ok,
       (): boolean => false,
     );
     if (up) break;
-    // oxlint-disable-next-line no-await-in-loop
     await Bun.sleep(50);
   }
 

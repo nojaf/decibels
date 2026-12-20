@@ -34,7 +34,7 @@ it on a phone during development, either:
 | `bun run build`        | Type-check and build to `dist/`                       |
 | `bun run preview`      | Serve `dist/` under `/decibels/`, service worker live |
 | `bun fmt`              | Format everything                                     |
-| `bun lint`             | Type-aware lint with oxlint                           |
+| `bun lint`             | Type-aware lint, rules in `bunfig.toml`               |
 | `bun check`            | Type-check                                            |
 | `bun run test`         | Unit tests                                            |
 | `bun run test:browser` | The built app in headless Chrome, fed a test tone     |

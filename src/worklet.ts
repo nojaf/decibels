@@ -87,8 +87,6 @@ class MeterProcessor extends AudioWorkletProcessor {
       slowZ: this.#slowZ,
       peak: this.#peak,
     };
-    // A MessagePort, not a window: there is no target origin.
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin
     this.port.postMessage(frame);
     this.#count = 0;
     this.#sumA = 0;
